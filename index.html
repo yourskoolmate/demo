@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Skoolmate: Hitung sampai 10</title>
+<meta name="claude:search" content="Game berhitung untuk anak usia 5–7 tahun dalam Bahasa Indonesia. Anak menghitung mangga, jeruk, rambutan, kelereng, dan pisang, memilih angka, memindahkan buah ke keranjang, dan mencocokkan jumlah. Ada maskot pensil bernama Pena, bintang, dan area orang tua. Mirip game belajar berhitung untuk TK dan kelas 1 SD.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--cream:#FFEEB3;--card:#FFFBEA;--mint:#B4D7CD;--blue:#8EA8C3;--org:#F47321;--ink:#2A2D3A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{background:var(--cream);color:var(--ink);font-family:ui-rounded,"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.4}
+#app{max-width:520px;margin:0 auto;padding:12px 14px 28px}
+h1{font-size:30px;margin:6px 0}h2{font-size:22px;margin:16px 0 6px}p{margin:6px 0}
+.c{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
+.logo{font-weight:900;font-size:22px;background:var(--ink);color:var(--cream);padding:4px 16px;border-radius:99px}
+.tag{background:var(--mint);padding:4px 14px;border-radius:99px;font-weight:700;font-size:16px}
+.lead{font-size:20px;max-width:30ch}
+.big svg{width:170px;height:auto}
+.btn{font:inherit;font-weight:800;min-height:56px;min-width:56px;padding:10px 26px;border:3px solid var(--ink);border-radius:18px;background:var(--org);color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.it:focus-visible,.card:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.btn.sm{min-height:48px;padding:6px 14px;font-size:15px}
+.btn.ghost{background:var(--card)}
+.btn.num{font-size:34px;flex:1;padding:10px 0}
+.btn.ok{background:var(--mint)}
+.btn.no{background:#e9e3cf;text-decoration:line-through;opacity:.65;box-shadow:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.pg{font-weight:800;font-size:15px}
+.say{display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+.say svg{width:70px;height:auto;flex:none}
+.bub{flex:1;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:10px 14px;font-weight:700;min-height:64px;display:flex;align-items:center;animation:pop .3s}
+@keyframes pop{from{transform:scale(.94)}to{transform:none}}
+.cheer svg,svg.cheer{animation:hop .6s 2}
+@keyframes hop{50%{transform:translateY(-10px) rotate(-4deg)}}
+.area,.zone{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;min-height:120px;align-content:center}
+.it{position:relative;display:inline-block;width:52px;height:52px;background:none;border:0;padding:0;font:inherit}
+.it svg{width:100%;height:100%;display:block}
+.d{touch-action:none;cursor:grab;border-radius:14px}
+.bd{position:absolute;right:-4px;top:-6px;min-width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:15px;display:none;align-items:center;justify-content:center;font-weight:800}
+.bd.on{display:flex;animation:pop .3s}
+.ch{display:flex;gap:10px;margin-top:14px}
+.basket{margin-top:14px;text-align:center}
+.zone.b{background:repeating-linear-gradient(0deg,#D9A66B 0 10px,#C68E52 10px 20px);border-color:#6B4423;border-radius:12px 12px 40px 40px;min-height:110px}
+.cnt{font-weight:800;margin:8px 0}
+#cek{margin:6px auto 0;display:flex}
+.bign{font-size:84px;font-weight:900;text-align:center;line-height:1;background:var(--blue);border:3px solid var(--ink);border-radius:24px;padding:10px;margin-bottom:12px}
+.bign small{display:block;font-size:20px}
+.grp{display:grid;gap:10px}
+.card{font:inherit;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:10px;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;min-height:64px;cursor:pointer}
+.card .it{width:36px;height:36px;pointer-events:none}
+.card.ok{background:var(--mint)}.card.no{opacity:.55;border-style:dashed}
+#nx{display:flex;justify-content:center;margin-top:16px}
+.lv{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;margin:10px 0;gap:10px}
+.st{font-size:28px;letter-spacing:2px;white-space:nowrap}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:6px 16px 14px;margin:12px 0}
+.box ul{padding-left:20px;margin:6px 0}.box li{margin:6px 0}
+.foot{margin-top:18px;padding:14px;background:var(--mint);border-radius:20px;text-align:center}
+.foot p{margin:4px 0 10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="off"></main>
+<script>
+/* ================= DATA TOPIK (ubah bagian ini untuk topik lain) ================= */
+const DATA = {
+  topic: "Hitung sampai 10",
+  tag: "Kelas 1 SD, usia 5–7 tahun",
+  wa: "https://wa.me/6285117275844",
+  waText: "Halo saya mau info lebih lanjut tentang Paket Skoolmate",
+  items: [ // id harus ada di fungsi isvg()
+    {id: "mangga", name: "mangga"}, {id: "jeruk", name: "jeruk"},
+    {id: "rambutan", name: "rambutan"}, {id: "kelereng", name: "kelereng"}, {id: "pisang", name: "pisang"}
+  ],
+  words: ["nol","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh"],
+  // seq: jenis soal per level (pilih = Hitung & Pilih, keranjang = Seret ke Keranjang, cocok = Cocokkan)
+  levels: [
+    {name: "Level 1", sub: "Mudah, angka 1–5",  min: 1, max: 5,  seq: ["pilih","keranjang","cocok","pilih","keranjang"]},
+    {name: "Level 2", sub: "Sedang, angka 3–8", min: 3, max: 8,  seq: ["keranjang","pilih","cocok","keranjang","pilih"]},
+    {name: "Level 3", sub: "Tantangan, angka 5–10", min: 5, max: 10, seq: ["cocok","pilih","keranjang","cocok","pilih"]}
+  ],
+  cheers: ["Hore, benar! Kamu pintar!", "Yeay! Tepat sekali!", "Keren! Kamu hebat!", "Mantap! Terus semangat!"],
+  parent: {
+    teaches: "Anak belajar menghitung benda satu per satu (1–10), memahami bahwa angka terakhir yang disebut adalah jumlah semuanya, dan mencocokkan jumlah dengan angka.",
+    acts: ["Hitung sendok, piring, atau sandal di rumah bersama-sama sambil menunjuk satu per satu.",
+           "Minta anak mengambil 7 butir kelereng atau kancing dari kotak, lalu cek bersama.",
+           "Saat makan buah, ajak anak menghitung potongannya: “Ada berapa potong mangga?”"],
+    watch: ["Anak menyebut angka lebih cepat daripada menunjuk benda (tunjuk dan sebut harus sejalan).",
+            "Anak menghitung benda yang sama dua kali atau terlewat satu.",
+            "Anak harus mulai dari 1 lagi setiap kali bertanya jumlahnya."]
+  }
+};
+/* ================= AKHIR DATA ================= */
+
+const app = document.getElementById("app");
+const S = {muted: true, lv: 0, qs: [], qi: 0, tries: 0, first: 0, locked: false, bk: new Set(), best: load()};
+const $ = s => document.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuf = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
+const total = () => S.best.reduce((a, b) => a + b, 0);
+
+/* Penyimpanan lokal: aman jika tidak tersedia */
+function load() { try { const v = JSON.parse(localStorage.getItem("skm_hitung10")); if (Array.isArray(v) && v.length === 3) return v.map(x => +x || 0); } catch (e) {} return [0, 0, 0]; }
+function save() { try { localStorage.setItem("skm_hitung10", JSON.stringify(S.best)); } catch (e) {} }
+/* Suara: mati secara default */
+/* say() mengembalikan Promise yang selesai saat suara selesai (atau setelah jeda singkat jika suara mati).
+   keep=true: tidak memotong suara yang sedang berjalan. */
+let lastSpeech = Promise.resolve();
+function say(t, keep) {
+  return lastSpeech = new Promise(res => {
+    if (S.muted || !window.speechSynthesis) { setTimeout(res, keep ? 650 : 350); return; }
+    try {
+      if (!keep) speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t); u.lang = "id-ID"; u.rate = .9;
+      u.onend = u.onerror = () => res(); speechSynthesis.speak(u); setTimeout(res, 12000);
+    } catch (e) { res(); }
+  });
+}
+function toggleSnd() { S.muted = !S.muted; const b = $("#snd"); b.textContent = "Suara: " + (S.muted ? "mati" : "hidup"); b.setAttribute("aria-pressed", !S.muted); if (!S.muted) say("Suara hidup"); }
+
+/* ---------- Ilustrasi SVG ---------- */
+function pena(m) {
+  const K = "#2A2D3A";
+  const eyes = m === "cheer" ? `<path d="M34 48q5-7 10 0M56 48q5-7 10 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="40" cy="${m === "think" ? 46 : 48}" r="4" fill="${K}"/><circle cx="60" cy="${m === "think" ? 46 : 48}" r="4" fill="${K}"/>`;
+  const mouth = m === "think" ? `<ellipse cx="50" cy="64" rx="4" ry="5" fill="${K}"/>`
+    : m === "cheer" ? `<path d="M40 58q10 15 20 0z" fill="${K}"/>` : `<path d="M41 60q9 9 18 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const arms = m === "cheer" ? `<path d="M26 56L10 36M74 56L90 36" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M6 20l3 6 6 1-5 4 1 6-5-4-5 4 1-6-5-4 6-1z" fill="#F47321"/>`
+    : `<path d="M26 62L12 72M74 62L88 72" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 100 130" class="${m}" role="img" aria-label="Pena, si pensil teman belajarmu">${arms}
+  <rect x="28" y="4" width="44" height="16" rx="7" fill="#F2A0B0" stroke="${K}" stroke-width="3"/>
+  <rect x="26" y="20" width="48" height="10" fill="#8EA8C3" stroke="${K}" stroke-width="3"/>
+  <rect x="26" y="30" width="48" height="58" rx="4" fill="#F47321" stroke="${K}" stroke-width="3"/>
+  <rect x="31" y="36" width="38" height="46" rx="14" fill="#FFF6D6"/>${eyes}${mouth}
+  <circle cx="36" cy="60" r="4" fill="#F2A0B0"/><circle cx="64" cy="60" r="4" fill="#F2A0B0"/>
+  <path d="M26 88L50 124L74 88z" fill="#F3D3A0" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M43 111L50 124L57 111z" fill="${K}"/></svg>`;
+}
+function isvg(k) {
+  const S2 = 'stroke="#2A2D3A" stroke-width="2.5"', leaf = '<path d="M20 9c2-5 8-6 11-4-1 4-6 6-11 4z" fill="#3E9B5F"/>';
+  const m = {
+    mangga: `${leaf}<ellipse cx="20" cy="25" rx="13" ry="14" fill="#F6B73C" ${S2}/><path d="M27 15q5 9-2 20" stroke="#F47321" stroke-width="3" fill="none"/>`,
+    jeruk: `${leaf}<circle cx="20" cy="24" r="14" fill="#F47321" ${S2}/>`,
+    rambutan: `<circle cx="20" cy="21" r="17" fill="none" stroke="#2A2D3A" stroke-width="3" stroke-dasharray="2 5"/><circle cx="20" cy="21" r="13" fill="#D6424B" ${S2}/>`,
+    kelereng: `<circle cx="20" cy="20" r="15" fill="#4A86C5" ${S2}/><path d="M11 15q3-6 9-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    pisang: `<path d="M7 10q3 24 27 22q-3 6-15 6Q5 36 7 10z" fill="#F6D33C" ${S2} stroke-linejoin="round"/>`
+  };
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${m[k]}</svg>`;
+}
+const items = (k, n) => Array.from({length: n}, (_, i) => `<span class="it">${isvg(k)}<b class="bd">${i + 1}</b></span>`).join("");
+
+/* ---------- Layar ---------- */
+function home() {
+  app.innerHTML = `<section class="c"><div class="logo">Skoolmate</div><div class="big">${pena("happy")}</div>
+  <h1>Halo, aku Pena!</h1><p class="lead">Ayo belajar ${DATA.topic.toLowerCase()} bersamaku.</p><p class="tag">${DATA.tag}</p>
+  <button class="btn" onclick="levels()">Mulai Main</button>
+  <button class="btn sm ghost" onclick="gate()" aria-label="Buka Area Orang Tua">Orang Tua</button></section>`;
+}
+const starTxt = n => "★".repeat(n) + "☆".repeat(3 - n);
+function levels() {
+  app.innerHTML = `<section><div class="bar"><button class="btn sm ghost" onclick="home()">Beranda</button><span class="pg">${total()} dari 9 bintang</span></div>
+  <h1>Pilih level</h1>` + DATA.levels.map((l, i) => `<button class="btn ghost lv" onclick="startLevel(${i})" aria-label="${l.name}, ${l.sub}, ${S.best[i]} dari 3 bintang">
+  <span><b>${l.name}</b><br><small>${l.sub}</small></span><span class="st" aria-hidden="true">${starTxt(S.best[i])}</span></button>`).join("") + `</section>`;
+}
+function startLevel(i) {
+  const L = DATA.levels[i]; let prev = 0;
+  S.lv = i; S.qi = 0; S.first = 0;
+  S.qs = L.seq.map(type => {
+    let n; do { n = rnd(L.min, L.max); } while (n === prev && L.max > L.min); prev = n;
+    const kind = DATA.items[rnd(0, DATA.items.length - 1)];
+    const q = {type, n, kind: kind.id, name: kind.name};
+    if (type === "pilih") q.opts = shuf([n, ...shuf([n - 2, n - 1, n + 1, n + 2].filter(v => v >= 1 && v <= 10)).slice(0, 2)]);
+    if (type === "cocok") q.opts = shuf([n, ...shuf([n - 2, n - 1, n + 1, n + 2].filter(v => v >= 1 && v <= 10)).slice(0, 2)]);
+    if (type === "keranjang") q.tray = Math.min(10, n + 2);
+    return q;
+  });
+  nextQ();
+}
+function frame(inner) {
+  app.innerHTML = `<section><div class="bar"><button class="btn sm ghost" onclick="levels()" aria-label="Kembali ke pilihan level">Kembali</button>
+  <span class="pg">Soal ${S.qi + 1} dari 5</span>
+  <button class="btn sm ghost" id="snd" onclick="toggleSnd()" aria-pressed="${!S.muted}" aria-label="Nyalakan atau matikan suara">Suara: ${S.muted ? "mati" : "hidup"}</button></div>
+  <div class="say"><div id="pena">${pena("happy")}</div><div class="bub" id="msg" role="status"></div></div>${inner}<div id="nx"></div></section>`;
+}
+function msg(t, mood, spoken) { $("#msg").textContent = t; $("#pena").innerHTML = pena(mood || "happy"); say(spoken || t); }
+const cur = () => S.qs[S.qi];
+function showNext() { S.locked = true; $("#nx").innerHTML = `<button class="btn" onclick="S.qi++;nextQ()">Lanjut</button>`; }
+function right() { msg(DATA.cheers[rnd(0, DATA.cheers.length - 1)], "cheer"); showNext(); }
+/* Berhitung dimulai SETELAH kalimat pesan selesai dibacakan, lalu angka dibacakan satu per satu. */
+let ct = 0;
+function countAnim(root) {
+  const id = ++ct, nodes = [...root.querySelectorAll(".bd")]; nodes.forEach(x => x.classList.remove("on"));
+  lastSpeech.then(async () => {
+    for (let i = 0; i < nodes.length; i++) {
+      if (id !== ct || !document.contains(nodes[i])) return;
+      nodes[i].classList.add("on"); await say(DATA.words[i + 1], true);
+    }
+  });
+}
+function nextQ() {
+  if (S.qi >= 5) return finish();
+  ct++; S.tries = 0; S.locked = false; S.bk = new Set();
+  const q = cur();
+  if (q.type === "pilih") {
+    frame(`<div class="area" id="ar">${items(q.kind, q.n)}</div><div class="ch">${q.opts.map(v => `<button class="btn num" onclick="pick(${v},this)" aria-label="Angka ${v}">${v}</button>`).join("")}</div>`);
+    msg(`Ada berapa ${q.name}? Hitung dulu, lalu pilih angkanya.`, "think");
+  } else if (q.type === "keranjang") {
+    frame(`<div class="zone" id="tr" aria-label="Meja buah"></div><div class="basket" id="bkw"><div class="zone b" id="bk" aria-label="Keranjang"></div><div class="cnt" id="cnt"></div></div><button class="btn" id="cek" onclick="cek()">Cek</button>`);
+    msg(`Masukkan ${q.n} ${q.name} ke keranjang. Seret atau ketuk ${q.name}-nya.`, "happy"); draw();
+  } else {
+    frame(`<div class="bign">${q.n}<small>${DATA.words[q.n]}</small></div><div class="grp" id="gp">${q.opts.map((c, i) => `<button class="card" onclick="pickG(${c},this)" aria-label="Kelompok ${i + 1}">${items(q.kind, c)}</button>`).join("")}</div>`);
+    msg("Pilih kelompok yang jumlahnya sama dengan angka ini.", "think");
+  }
+}
+/* Hitung & Pilih */
+function pick(v, b) {
+  if (S.locked) return; const q = cur();
+  if (v === q.n) { b.classList.add("ok"); b.innerHTML += " ✓"; return right(); }
+  b.disabled = true; b.classList.add("no"); S.tries++;
+  if (S.tries >= 2) {
+    const ok = [...document.querySelectorAll(".num")].find(x => parseInt(x.textContent) === q.n); ok.classList.add("ok"); ok.innerHTML += " ✓";
+    msg(`Jawabannya ${q.n}. Kita hitung sama-sama: ${DATA.words.slice(1, q.n + 1).join(", ")}. Jadi ada ${q.n} ${q.name}.`, "happy", `Jawabannya ${q.n}. Kita hitung sama-sama.`); showNext();
+  } else msg("Hampir benar! Coba lagi ya. Kita hitung pelan-pelan.", "think", "Hampir benar! Coba lagi ya.");
+  countAnim($("#ar"));
+}
+/* Seret ke Keranjang */
+function draw() {
+  const q = cur(), t = [], b = [];
+  for (let i = 0; i < q.tray; i++) (S.bk.has(i) ? b : t).push(`<button class="it d" data-i="${i}" aria-label="${q.name} ${i + 1}, ketuk untuk memindahkan">${isvg(q.kind)}</button>`);
+  $("#tr").innerHTML = t.join("") || "<span>Meja kosong</span>"; $("#bk").innerHTML = b.join("");
+  $("#cnt").textContent = `Di keranjang: ${S.bk.size}`;
+}
+function cek() {
+  if (S.locked) return; const q = cur(), n = S.bk.size;
+  if (n === q.n) { right(); $("#cek").remove(); return; }
+  S.tries++;
+  if (S.tries >= 2) {
+    S.bk = new Set(Array.from({length: q.n}, (_, i) => i)); draw(); $("#cek").remove();
+    msg(`Keranjang perlu ${q.n} ${q.name}. Kita hitung: ${DATA.words.slice(1, q.n + 1).join(", ")}. Sudah pas!`, "happy"); showNext();
+  } else msg(n < q.n ? `Baru ada ${n}. Tambah lagi ya, kamu pasti bisa!` : `Sudah ada ${n}. Kurangi sampai ${q.n} ya, hampir benar!`, "think");
+}
+let drag = null;
+app.addEventListener("pointerdown", e => { const t = e.target.closest(".it.d"); if (!t || S.locked) return; drag = {t, x: e.clientX, y: e.clientY, mv: false, i: +t.dataset.i}; try { t.setPointerCapture(e.pointerId); } catch (x) {} });
+app.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 10) drag.mv = true; if (drag.mv) { drag.t.style.transform = `translate(${dx}px,${dy}px) scale(1.15)`; drag.t.style.zIndex = 9; } });
+app.addEventListener("pointerup", e => {
+  if (!drag) return; const d = drag; drag = null; let toggle = true;
+  if (d.mv) { const r = (S.bk.has(d.i) ? $("#tr") : $("#bkw")).getBoundingClientRect(); toggle = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; }
+  if (toggle) { S.bk.has(d.i) ? S.bk.delete(d.i) : S.bk.add(d.i); }
+  draw();
+});
+app.addEventListener("pointercancel", () => { if (drag) { drag = null; if ($("#tr")) draw(); } });
+app.addEventListener("keydown", e => { const t = e.target.closest && e.target.closest(".it.d"); if (t && (e.key === "Enter" || e.key === " ") && !S.locked) { e.preventDefault(); const i = +t.dataset.i; S.bk.has(i) ? S.bk.delete(i) : S.bk.add(i); draw(); } });
+/* Cocokkan */
+function pickG(c, b) {
+  if (S.locked) return; const q = cur();
+  if (c === q.n) { b.classList.add("ok"); return right(); }
+  b.disabled = true; b.classList.add("no"); S.tries++;
+  if (S.tries >= 2) {
+    const ok = [...document.querySelectorAll(".card")].find(x => x.querySelectorAll(".bd").length === q.n); ok.classList.remove("no"); ok.classList.add("ok");
+    msg(`Kelompok ini punya ${q.n} ${q.name}. Kita hitung: ${DATA.words.slice(1, q.n + 1).join(", ")}.`, "happy", `Kelompok ini punya ${q.n} ${q.name}. Kita hitung sama-sama.`); showNext(); countAnim(ok);
+  } else { msg("Hampir benar! Coba lagi ya. Hitung benda di kelompok ini.", "think", "Hampir benar! Coba lagi ya."); countAnim(b); }
+}
+/* Hasil */
+function cta() {
+  return `<div class="foot"><p><b>Dibuat oleh Skoolmate</b></p><p>Mau paket lengkap? Chat kami di WhatsApp:</p>
+  <a class="btn" href="${DATA.wa}?text=${encodeURIComponent(DATA.waText)}" target="_blank" rel="noopener" aria-label="Buka WhatsApp Skoolmate">Chat via WhatsApp</a></div>`;
+}
+function finish() {
+  const s = S.first >= 5 ? 3 : S.first >= 3 ? 2 : 1;
+  S.best[S.lv] = Math.max(S.best[S.lv], s); save();
+  const words = ["", "Kamu sudah berusaha dengan baik! Yuk coba lagi.", "Bagus sekali! Sedikit lagi dapat tiga bintang.", "Luar biasa! Semua benar dengan sekali coba!"][s];
+  app.innerHTML = `<section class="c"><div class="big">${pena("cheer")}</div><h1>Selamat!</h1>
+  <div class="st" aria-label="${s} dari 3 bintang">${starTxt(s)}</div><p class="lead">${words}</p>
+  <p class="tag">${DATA.levels[S.lv].name}: ${S.best[S.lv]} bintang. Total: ${total()} dari 9 bintang</p>
+  <button class="btn" onclick="startLevel(${S.lv})">Main lagi</button>
+  ${S.lv < 2 ? `<button class="btn ghost" onclick="startLevel(${S.lv + 1})">Level berikutnya</button>` : ""}
+  <button class="btn sm ghost" onclick="levels()">Pilih level</button>
+  <button class="btn sm ghost" onclick="gate()">Orang Tua</button>${cta()}</section>`;
+}
+/* Area Orang Tua (gerbang penjumlahan sederhana) */
+function gate(msgTxt) {
+  const a = rnd(11, 19), b = rnd(5, 9), r = a + b, o = shuf([r, r + 1, r - 1, r + 10]);
+  window._gate = r;
+  app.innerHTML = `<section class="c"><h1>Area Orang Tua</h1><p class="lead">Untuk orang dewasa: berapa ${a} + ${b}?</p><p role="status">${msgTxt || ""}</p>
+  <div class="ch" style="width:100%">${o.map(v => `<button class="btn num" style="font-size:24px" onclick="gateOk(${v})">${v}</button>`).join("")}</div>
+  <button class="btn sm ghost" onclick="home()">Kembali ke beranda</button></section>`;
+}
+function gateOk(v) { v === window._gate ? parent() : gate("Belum tepat. Coba lagi ya."); }
+function parent() {
+  const P = DATA.parent, li = a => a.map(x => `<li>${x}</li>`).join("");
+  app.innerHTML = `<section><div class="bar"><button class="btn sm ghost" onclick="home()">Beranda</button></div><h1>Area Orang Tua</h1>
+  <div class="box"><h2>Yang dipelajari anak</h2><p>${P.teaches}</p></div>
+  <div class="box"><h2>Bantu di rumah (10 menit)</h2><ul>${li(P.acts)}</ul></div>
+  <div class="box"><h2>Yang perlu diperhatikan</h2><ul>${li(P.watch)}</ul></div>
+  <div class="box"><h2>Bintang anak</h2><p><b>${total()} dari 9 bintang</b></p><p>${DATA.levels.map((l, i) => `${l.name}: ${S.best[i]}/3`).join(" | ")}</p></div>
+  <div class="box"><h2>Waktu layar</h2><p>Disarankan 10–15 menit per sesi. Temani anak dan ajak ngobrol tentang yang ia hitung.</p></div>${cta()}</section>`;
+}
+home();
+</script>
+</body>
+</html>
